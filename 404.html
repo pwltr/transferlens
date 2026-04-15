@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      var i = location.pathname.indexOf("/transfer/");
+      if (i < 0) return;
+      var b = document.createElement("base");
+      b.href = location.pathname.slice(0, i + 1);
+      document.head.prepend(b);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransferLens | Compare Transfer Options by Corridor</title>
+  <meta
+    name="description"
+    content="Compare transfer options for your corridor by modeled fee, speed, and confidence. Includes providers plus Bitcoin Lightning and on-chain comparators with transparent assumptions."
+  >
+  <link rel="icon" href="./assets/transferlens-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="estimator-intro">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-logo" src="./assets/transferlens-logo.svg" alt="TransferLens logo">
+        <span>TransferLens</span>
+      </a>
+    </div>
+  </header>
+  <main class="container">
+    <header class="header">
+      <h1>Compare international money transfer options and save</h1>
+      <p>Find lower-fee, faster routes for your corridor with transparent fee estimates, speed insights, and confidence scores.</p>
+    </header>
+
+    <section>
+      <form id="estimator-form" class="card form-card">
+        <div class="grid two-col">
+          <div class="field-group">
+            <label for="from_country">From country</label>
+            <select id="from_country" name="from_country"></select>
+          </div>
+          <div class="field-group">
+            <label for="to_country">To country</label>
+            <select id="to_country" name="to_country"></select>
+          </div>
+        </div>
+
+        <div class="form-bottom">
+          <div class="field-group amount-field">
+            <label for="send_amount_usd">Send amount (USD)</label>
+            <input id="send_amount_usd" name="send_amount_usd" type="number" min="10" max="50000" step="1" value="100" required>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Compare</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="estimator-followup">
+        <section id="estimator-results" class="card results" aria-live="polite"></section>
+      </div>
+    </section>
+
+    <section id="intro-copy" class="card intro-copy" aria-label="Why compare transfer options">
+      <div class="intro-copy-grid">
+        <article>
+          <h2>Why compare transfer options?</h2>
+          <p>Sending money abroad can include hidden costs beyond the visible transfer fee, especially in FX spreads and payout methods.</p>
+          <p>TransferLens helps you quickly compare modeled fees, speed, and confidence so you can choose a route that better matches your priorities.</p>
+          <div class="intro-quickstart">
+            <p>New here? Start with a sample corridor:</p>
+            <button type="button" id="try-sample-route" class="intro-quickstart-btn">Try US -> Mexico ($300)</button>
+          </div>
+        </article>
+        <aside class="intro-copy-panel" aria-label="What to compare">
+          <h3>What matters most</h3>
+          <ul>
+            <li>Total fee estimate for your amount</li>
+            <li>Delivery speed for your corridor</li>
+            <li>Confidence level and source transparency</li>
+          </ul>
+        </aside>
+      </div>
+      <p class="intro-copy-stats">Built with RPW corridor data plus live Bitcoin fee signals for faster, clearer transfer decisions.</p>
+    </section>
+
+    <div id="estimator-followup-sections">
+      <section class="card assumptions">
+        <details id="assumptions-details">
+          <summary>How this is calculated</summary>
+          <ul>
+            <li>Rankings are sorted by estimated total fee for the selected amount and corridor.</li>
+            <li>Provider rows primarily use RPW corridor data, with selective live/API overrides when available.</li>
+            <li>Bitcoin Lightning and Onchain are modeled comparator rails, not guaranteed executable quotes.</li>
+            <li>Onchain model uses a 256 vB transaction assumption plus mempool.space fee-rate and BTC/USD data.</li>
+            <li>Actual payout methods, FX spreads, limits, and final checkout fees can vary by provider.</li>
+          </ul>
+        </details>
+        <p class="meta">Last updated: <span id="last-updated">Loading...</span></p>
+      </section>
+
+      <section class="card sources">
+        <h3>Data sources and methodology references</h3>
+        <p class="meta">These links document the baseline corridor dataset and reference inputs used in modeled rows.</p>
+        <ul id="sources-list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="./script.js" type="module"></script>
+</body>
+</html>

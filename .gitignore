@@ -1,0 +1,5 @@
+.DS_Store
+data/rpw_dataset.xlsx
+__pycache__/
+*.pyc
+.vercel

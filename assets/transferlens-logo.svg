@@ -1,0 +1,12 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TransferLens logo">
+  <defs>
+    <linearGradient id="tl-grad" x1="7" y1="5" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="14" cy="14" r="11.5" fill="#EFF6FF" stroke="url(#tl-grad)" stroke-width="2"/>
+  <circle cx="14" cy="14" r="6" stroke="url(#tl-grad)" stroke-width="2"/>
+  <path d="M14 14L20.2 10.8" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18.9 10.8H20.4V12.3" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-04-15",
+  "notes": "Optional live override layer. Entries here replace RPW-derived provider fields for the matching corridor+provider.",
+  "overrides": [
+    {
+      "corridor_id": "USA->MEX",
+      "provider_name": "Wise",
+      "percent": 0.02,
+      "fixed": 0,
+      "speed": "Minutes to hours",
+      "confidence": "medium",
+      "source_label": "Manual live check seed",
+      "source_url": "https://wise.com/",
+      "updated_at": "2026-04-15"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/transfer/from-:fromSlug/to-:toSlug",
+      "destination": "/index.html"
+    }
+  ]
+}

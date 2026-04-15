@@ -1,0 +1,2 @@
+# Netlify (and compatible hosts): serve the app for SEO corridor paths.
+/transfer/*  /index.html  200
